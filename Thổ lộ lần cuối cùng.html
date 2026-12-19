@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhưng điều muốn nói...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #24334c, #101728 65%, #090f1d);
+  color: #f6e9c9;
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star-bg {
+  position: absolute;
+  background: #fff1c9;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: .9; transform: scale(1.4); }
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.screen.active { display: flex; }
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 4px;
+  opacity: .65;
+  margin: 20px 0 35px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid #d6bd83;
+  color: #f7e7c2;
+  background: rgba(255,255,255,.06);
+  padding: 13px 30px;
+  border-radius: 30px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #d6bd83;
+  color: #152038;
+  box-shadow: 0 0 25px #d6bd8370;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.glass {
+  position: relative;
+  width: 230px;
+  height: 290px;
+  border: 2px solid rgba(226,233,247,.5);
+  border-radius: 45% 45% 25% 25% / 18% 18% 12% 12%;
+  background: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.025));
+  box-shadow: inset 0 0 35px #d8e8ff22, 0 0 35px #a9c8ff18;
+  backdrop-filter: blur(5px);
+  margin: 35px auto 25px;
+  overflow: hidden;
+}
+
+.glass:before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 13px;
+  border: 2px solid #c8b78e;
+  border-radius: 8px;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.jar-star {
+  position: absolute;
+  color: #ffdf91;
+  font-size: 25px;
+  text-shadow: 0 0 12px #ffe3a2;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(-5px) rotate(-10deg); }
+  to { transform: translateY(8px) rotate(15deg); }
+}
+
+.shake { animation: shake .6s; }
+
+@keyframes shake {
+  0%,100% { transform: rotate(0); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(5deg); }
+}
+
+.counter {
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: .7;
+  margin-bottom: 22px;
+}
+
+.message-box {
+  max-width: 430px;
+  width: 90%;
+  padding: 30px 25px;
+  border: 1px solid #d6bd8370;
+  background: rgba(15,25,43,.85);
+  border-radius: 12px;
+  animation: appear .8s ease;
+  margin: 20px 0;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-box h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 18px;
+  color: #e9cd91;
+}
+
+.message-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #f4e9d5;
+}
+
+.hidden { display: none !important; }
+
+.paper {
+  width: min(550px, 95%);
+  padding: 40px 30px;
+  background: #eee0c4;
+  color: #594631;
+  border-radius: 4px;
+  box-shadow: 0 0 60px #f2dba344;
+  animation: paperOpen 1.5s ease;
+  text-align: left;
+  position: relative;
+}
+
+@keyframes paperOpen {
+  0% { opacity: 0; transform: scale(.1) rotate(20deg); }
+  70% { transform: scale(1.04) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.paper h2 {
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+  font-size: 34px;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.paper p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  margin-top: 25px;
+  font-size: 23px;
+}
+
+.fly-star {
+  position: fixed;
+  z-index: 10;
+  color: #ffdf91;
+  font-size: 32px;
+  pointer-events: none;
+  text-shadow: 0 0 20px #ffe7a4;
+  animation: fly 1s ease forwards;
+}
+
+@keyframes fly {
+  0% { opacity: 1; transform: scale(.5) translateY(0); }
+  100% { opacity: 0; transform: scale(2) translateY(-180px); }
+}
+
+.note-hint {
+  font-size: 11px;
+  opacity: .5;
+  margin-top: 18px;
+}
+
+@media(max-width:480px) {
+  .glass { width: 200px; height: 260px; }
+  .paper { padding: 30px 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- MÀN HÌNH MỞ ĐẦU -->
+<section class="screen active" id="intro">
+  <div style="font-size:45px;margin-bottom:20px">✧</div>
+
+  <h1>Nhưng điều muốn nói...</h1>
+
+  <p class="subtitle">SOME WORDS I NEVER SAID</p>
+
+  <button onclick="openJar()">
+    Mở chiếc hộp bí mật ✧
+  </button>
+
+  <p class="note-hint">
+    Có một vài điều chị đã suy nghĩ rất lâu...
+  </p>
+</section>
+
+
+<!-- MÀN HÌNH HỘP SAO -->
+<section class="screen" id="main">
+
+  <h1 style="font-size:40px">
+    Một chút tâm sự...
+  </h1>
+
+  <p class="subtitle">
+    MỖI NGÔI SAO LÀ MỘT ĐIỀU CHƯA NÓI
+  </p>
+
+  <div class="glass" id="jar"></div>
+
+  <div class="counter" id="counter">
+    0 / 10 NGÔI SAO ĐÃ ĐƯỢC MỞ
+  </div>
+
+  <button id="shakeBtn" onclick="shakeJar()">
+    Lắc chiếc hộp ✧
+  </button>
+
+  <div class="message-box hidden" id="message">
+    <h2 id="msgTitle"></h2>
+    <p id="msgText"></p>
+  </div>
+
+  <p class="note-hint">
+    Mỗi lần lắc, một điều thầm kín sẽ được hé lộ ♡ ̆̈.
+  </p>
+
+</section>
+
+
+<!-- MÀN HÌNH THƯ CUỐI -->
+<section class="screen" id="ending">
+
+  <h1 style="font-size:38px;margin-bottom:30px">
+    Tất cả những điều chị muốn nói...
+  </h1>
+
+  <div class="paper">
+
+    <h2>
+      Gửi em, người mà chị đã rất muốn thổ lộ...
+    </h2>
+
+    <p>
+      Có những điều chị đã nghĩ rất nhiều lần,
+      nhưng chưa lần nào đủ can đảm để nói với em...đọc được cái này là chị dồn hết 
+      can đảm trong 2 năm vào đấy!! Nên là đọc thật kỹ kỹ kỹyyy cho chị nháaa (¬`‸´¬)
+    </p>
+
+    <p>
+      Chị biết bản thân mình đôi khi rất khó hiểu (phải nói là rất rất rất khó hiểu , đôi khi chảnh chó đôi khi dễ gần nên em thấy chóng mặt
+      thì cũng không có gì bất ngờ lắm....).
+      Chị muốn được quan tâm nhưng lại sợ sự quan tâm ấy
+      không kéo dài... Chị muốn em bước lại gần,
+      nhưng đôi khi chính chị lại là người dựng lên khoảng cách bằng một cách vô tình nào đó.
+    </p>
+
+    <p>
+      Có những lúc chị đã tự so sánh mình với em,
+      tự hỏi liệu mình có đủ tốt hay không,
+      liệu một người như em có thật sự nhìn thấy
+      những điều đáng quý ở chị không 
+      (thật sự lo lắng nhiều nhiều nhiều lắm á (｡•́︿•̀｡) ).
+    </p>
+
+    <p>
+      Chị đã để những suy nghĩ ấy khiến mình trở nên
+      dè dặt, thậm chí hiểu lầm cả những điều em muốn thể hiện 
+      (chị hèn nên cũng không dám nói ( •̯́ ₃ •̯̀) )
+    </p>
+
+    <p>
+      Chị không biết câu chuyện của chúng ta rồi sẽ đi đến đâu.
+      Vì chị còn chẳng hiểu bản thân muốn gì...và
+      chị cũng không muốn ép em phải hiểu hết
+      những điều chị chưa từng nói.
+    </p>
+
+    <p>
+      Chỉ muốn em biết rằng, chị để tâm đến em nhiều hơn chị thể hiện!!!
+      (thật thì chị không rảnh mà quan tâm thời tiết đâu (｡•́︿•̀｡)
+       cũng không phải ai chị cũng rep tin nhắn nhiều vậy đâu , đa phần mn là chị ghost đó nghe hơi mất dậy nma thế ms bị chửi chảnh chó đó...
+       mặc dù cũng không biết nhắn gì thật , hai đứa nhạt như nước ốc cũng kh biết bắt chuyện kiểu gì cơ!! )
+    </p>
+
+   <p>
+      Thật sự chị là người khá khó bày tỏ được cảm xúc của mình 
+      chị cũng hay im lặng để suy nghĩ rất rất rất nhiều và lo lắng
+      nên chị nhiều lúc làm em cảm thấy khó chịu hay không được chân trọng
+      thì hoàn toàn không phải!!....dù chị có cợt nhả được với nhiều điều 
+      nhưng chị sẽ rất rất rất suy nghĩ khi nói đến vấn đề tình cảm ...
+      đừng hỏi tại sao chị không nhắn tin hay nói....thật sự rất khó...chị hèn!  
+      nên chị mới gửi gắm tất cả vào đây...để nói cho em là chị quan tâm em
+      không phải trêu đùa cũng không phải trap hay lốp đâu nhá!! chị nghiêm túc lắm đó!! (lốp lốp trước là giỡn đó ...)
+      .Thật thì chị vẫn cần thêm thời gian để suy nghĩ kỹ kỹ kỹyyy về vấn đề này....kiểu chị sợ
+      là không phải chị thích em mà là chị đang dựa cảm xúc vào em , cũng sợ lỡ dở khi em đang ở giai đoạn 
+      phát triển bản thân nên chị muốn em cho chị suy nghĩ thêm chút chút...không lâu đâu nhưng để chị chắc chắn
+      rằng sẽ không sai lối và làm ảnh hưởng đến em bằng bất kỳ lý do nào , nếu lúc đó em không thích chị nữa cũng không sao
+      chị sẽ là người theo đuổi em ◕⩊◕...thật đó chị hứa đấy (chắc lúc đấy lấy hết vốn liếng 18 năm cuộc đời mất , chắc trừ trường hợp 
+      em bơ là chị quê xệ rồi biết điều quay xe , ê đừng có bảo chị mất dậy nha (⚈₋₍⚈) quê chứ bộ)
+      còn bây giờ cuộc sống chị khá hỗn loạn...khá chênh vênh chị sợ nếu vội vã quyết định
+      sẽ làm mất thời gian của 2 bên...cho chị thời gian nhá nhá nháaaaaaaaaaaaa (đừng có suy luận lốp lốp lốp gì nhá....)
+  
+    </p>
+    <p>
+      Nếu có điều gì chị mong muốn, thì đó là 
+      em là chính em trong khi nói chuyện với chị...kiểu có thể coi chị là bê ép ép 
+      mà xả hơi á...kiểu nói chuyện thả ga luôn...chị sẽ rất vui vui vui nếu em cảm thấy ổn hơn á ₍ᐢ. ̫.ᐢ₎ . Cũng muốn...em có thể nói nhưng điều em không thích
+      với chị để tránh hiểu lầm rồi chị lại phải xây tường với đặt bom keo (╥﹏╥)
+      (hoặc em có thể nói thẳng vào mặt chị nếu em muốn , đôi khi chị khá bận nên nhưng tâm tư của em chị sẽ bỏ qua hoặc quên...thật đó quên thật mà
+      , có lúc em thấy chị biến mất sau 22h45 mà tik xanh lè hoặc vẫn onl thì kphai chị cố ý không rep...mà chế độ ngủ của đth chuyển sang á...
+      không thấy không báo mà...mà sau đó chị định canh đúng giờ chúc á mà do có 1 số lý do níu chân chị nên quên bố mất : này là giải thích luôn)
+      - Mà...em mà chọc quê chị...chị cho em ăn block đấy...quê chị không chịu được đâu đấy nhá!!..mà gửi xong có khả năng chị quê quá chị block em luôn nào hết
+      quê thì gỡ (‘◉⌓◉’) !!! (lâu lâu hâm hấp tý thì em coi như là người mù qua đường đi nhá....)
+      
+    </p>
+    <div class="signature">
+      — Từ một người chị thực sự quan tâm em 🤍ྀི .
+    </div>
+
+  </div>
+
+  <button onclick="restart()" style="margin-top:30px">
+    Đọc lại từ đầu ✧
+  </button>
+
+</section>
+
+
+<script>
+
+// TẠO BẦU TRỜI SAO
+const bg = document.getElementById('stars');
+
+for(let i=0;i<100;i++){
+
+  const s = document.createElement('div');
+
+  s.className = 'star-bg';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+
+  s.style.width = s.style.height =
+    (Math.random()*3+1)+'px';
+
+  s.style.animationDelay = Math.random()*3+'s';
+
+  bg.appendChild(s);
+}
+
+
+// 10 LỜI NHẮN
+const messages = [
+
+{
+title:"01. Sự quan trọng  (っ˕ -｡)ᶻ 𝗓",
+text:"Có lẽ em không biết đâu, nhưng đã có một khoảng thời gian chị thật sự mong chờ mỗi lần nhìn thấy tin nhắn của em. Chỉ một câu hỏi thăm bình thường thôi cũng đủ khiến một ngày của chị trở nên khác đi (hơi sến nma chị bện hơi rồi đó...)."
+},
+
+{
+title:"02. Sự đặc biệt ◕⩊◕",
+text:"Chị không biết từ khi nào em trở thành một người đặc biệt trong thế giới của chị (hoặc do bện hơi đó...ê nma ns bện hơi giống chó mẹ chó con ghê)."
+},
+
+{
+title:"03. Nỗi tự ti (‘◉⌓◉’)",
+text:"Đôi khi chị cảm thấy mình chẳng có gì nổi bật cả. Chị sợ em sẽ nhận ra rằng chị không giỏi giang, không thú vị và cũng chẳng xuất sắc như những gì em có thể mong đợi."
+},
+
+{
+title:"04. Khoảng cách vô hình °◠° ",
+text:"Có những lúc chị muốn tiến gần hơn, nhưng lại tự mình lùi bước. Không phải vì ghét em hay chán em, mà vì chị sợ một ngày nào đó mình sẽ trở thành người cố gắng nhiều hơn trong một mối quan hệ (nghe thiệt thiệt là không trôi cơm đâu đấy...)."
+},
+
+{
+title:"05. Những lần bất an ( ꩜ ᯅ ꩜;)⁭⁭",
+text:"Chị cũng từng bất an suy nghĩ nhiều điều, dù biết mình chẳng có tư cách để đòi hỏi điều gì. Có những câu chuyện tưởng chừng rất bình thường với em, nhưng lại khiến chị suy nghĩ rất lâu rồi lại tự mình suy diễn rồi lại thất vọng và tạo khoảng cách với em."
+},
+
+{
+title:"06. Những hiểu lầm ｡𖦹°‧",
+text:"Có lẽ chúng ta đã từng hiểu sai về nhau. Chị im lặng vì nghĩ mình không được coi trọng, còn em có thể đã nghĩ chị chẳng còn muốn tiếp tục. (Nên chị muốn mở lòng hơn xiu xíu chớ nhiều nhiều thiệt thiệt nha...)."
+},
+
+{
+title:"07. Sự phòng thủ /ᐠ. .ᐟ\\",
+text:"Chị luôn muốn được quan tâm, nhưng khi có người thật sự tiến lại gần, chị lại sợ hãi. Chị sợ tin tưởng rồi thất vọng, sợ trao đi tình cảm rồi nhận ra mình chỉ là một lựa chọn nhất thời(ê sợ làm lốp lắm đấy nhá...)."
+},
+
+{
+title:"08. Điều chị chưa từng nói (ᓀ‸ᓂ)",
+text:"Thật ra chị không cần em phải hoàn hảo, cũng chẳng cần em chứng minh điều gì bằng những lời hứa thật lớn. Chị chỉ mong những gì em dành cho chị là chân thành, và chị có thể cảm nhận được điều đó qua thời gian(còn nếu em không dai như lời em nói thì chắc...)."
+},
+
+{
+title:"09. Nếu có thể hiểu nhau ( •̯́ ₃ •̯̀)",
+text:"Chị không trách em vì đã không hiểu hết những suy nghĩ trong lòng chị. Bởi chính chị cũng chưa từng đủ can đảm để nói ra. Có lẽ cả hai đều đã có những nỗi sợ riêng."
+},
+
+{
+title:"10. Lời cuối cùng °◠°",
+text:"Dù sau này chúng ta gọi nhau bằng cách nào, chị vẫn trân trọng khoảng thời gian em đã xuất hiện. Chị từng thật lòng rung động, và điều đó chưa bao giờ là một trò đùa."
+}
+
+];
+
+
+let count = 0;
+let busy = false;
+
+
+// CHUYỂN MÀN HÌNH
+function show(id){
+
+  document.querySelectorAll('.screen')
+    .forEach(s=>s.classList.remove('active'));
+
+  document.getElementById(id)
+    .classList.add('active');
+}
+
+
+// MỞ HỘP
+function openJar(){
+
+  show('main');
+
+  createJarStars();
+
+}
+
+
+// TẠO 10 NGÔI SAO TRONG HỘP
+function createJarStars(){
+
+  const jar = document.getElementById('jar');
+
+  jar.innerHTML = '';
+
+  for(let i=0;i<10;i++){
+
+    const star = document.createElement('span');
+
+    star.className = 'jar-star';
+
+    star.innerHTML = '✦';
+
+    star.style.left = (15+Math.random()*70)+'%';
+
+    star.style.top = (15+Math.random()*70)+'%';
+
+    star.style.animationDelay = Math.random()*2+'s';
+
+    jar.appendChild(star);
+
+  }
+
+}
+
+
+// HIỆU ỨNG SAO BAY
+function flyStar(){
+
+  const star = document.createElement('div');
+
+  star.className = 'fly-star';
+
+  star.innerHTML = '✦';
+
+  star.style.left = '50%';
+
+  star.style.top = '55%';
+
+  document.body.appendChild(star);
+
+  setTimeout(()=>star.remove(),1100);
+
+}
+
+
+// LẮC HỘP
+function shakeJar(){
+
+  if(busy || count>=10) return;
+
+  busy = true;
+
+  const jar = document.getElementById('jar');
+
+  const btn = document.getElementById('shakeBtn');
+
+  jar.classList.remove('shake');
+
+  void jar.offsetWidth;
+
+  jar.classList.add('shake');
+
+  btn.disabled = true;
+
+  setTimeout(()=>{
+
+    count++;
+
+    const stars = jar.querySelectorAll('.jar-star');
+
+    if(stars.length){
+
+      stars[stars.length-1].remove();
+
+    }
+
+    flyStar();
+
+    document.getElementById('counter').innerText =
+      count+' / 10 NGÔI SAO ĐÃ ĐƯỢC MỞ';
+
+    document.getElementById('msgTitle').innerText =
+      messages[count-1].title;
+
+    document.getElementById('msgText').innerText =
+      messages[count-1].text;
+
+    const box = document.getElementById('message');
+
+    box.classList.remove('hidden');
+
+    // SAO THỨ 10
+    if(count===10){
+
+      btn.innerText = 'Những điều còn lại...';
+
+      btn.disabled = false;
+
+      btn.onclick = revealLetter;
+
+    }else{
+
+      btn.disabled = false;
+
+    }
+
+    busy = false;
+
+  },650);
+
+}
+
+
+// 10 NGÔI SAO HỘI TỤ VÀ MỞ THƯ
+function revealLetter(){
+
+  if(busy) return;
+
+  busy = true;
+
+  const btn = document.getElementById('shakeBtn');
+
+  btn.disabled = true;
+
+  for(let i=0;i<35;i++){
+
+    setTimeout(flyStar,i*40);
+
+  }
+
+  setTimeout(()=>{
+
+    show('ending');
+
+    busy = false;
+
+  },1800);
+
+}
+
+
+// ĐỌC LẠI TỪ ĐẦU
+function restart(){
+
+  count = 0;
+
+  busy = false;
+
+  document.getElementById('counter').innerText =
+    '0 / 10 NGÔI SAO ĐÃ ĐƯỢC MỞ 𐙚⋆°.';
+
+  document.getElementById('message').classList.add('hidden');
+
+  const btn = document.getElementById('shakeBtn');
+
+  btn.innerText = 'Lắc chiếc hộp ✧';
+
+  btn.disabled = false;
+
+  btn.onclick = shakeJar;
+
+  createJarStars();
+
+  show('intro');
+
+}
+
+</script>
+</body>
+</html>
